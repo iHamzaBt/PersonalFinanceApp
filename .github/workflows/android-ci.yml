@@ -20,4 +20,4 @@ jobs:
       - run: ./gradlew testDebugUnitTest
       - run: ./gradlew assembleDebug
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
