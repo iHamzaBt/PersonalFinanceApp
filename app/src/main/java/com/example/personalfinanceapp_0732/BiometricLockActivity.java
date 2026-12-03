@@ -70,6 +70,7 @@ public class BiometricLockActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        super.onBackPressed();
         finishAffinity();
     }
 }
