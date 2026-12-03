@@ -3,6 +3,7 @@ package com.example.personalfinanceapp_0732;
 import android.app.ActivityOptions;
 import android.content.Intent;
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricPrompt;
@@ -23,6 +24,13 @@ public class BiometricLockActivity extends AppCompatActivity {
         showBiometricPrompt();
 
         binding.btnTryAgain.setOnClickListener(v -> showBiometricPrompt());
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finishAffinity();
+            }
+        });
     }
 
     private void showBiometricPrompt() {
@@ -66,11 +74,5 @@ public class BiometricLockActivity extends AppCompatActivity {
                 this, R.anim.fade_in, R.anim.fade_out);
         startActivity(new Intent(this, MainActivity.class), options.toBundle());
         finish();
-    }
-
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        finishAffinity();
     }
 }
